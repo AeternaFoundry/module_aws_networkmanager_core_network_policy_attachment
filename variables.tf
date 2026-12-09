@@ -4,11 +4,17 @@ Map of networkmanager_core_network_policy_attachments, attributes below
 Required:
     - core_network_id
     - policy_document
+Optional:
+    - timeouts (block):
+        - update (optional)
 EOT
 
   type = map(object({
     core_network_id = string
     policy_document = string
+    timeouts = optional(object({
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
